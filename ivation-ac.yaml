@@ -38,7 +38,6 @@ climate:
     switch_datapoint: 1
     target_temperature_datapoint: 2
     current_temperature_datapoint: 3
-    reports_fahrenheit: true
     supports_heat: false
     supports_cool: true
     active_state:
