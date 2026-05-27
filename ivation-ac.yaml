@@ -1,0 +1,84 @@
+esphome:
+  name: ivation-ac
+  friendly_name: "Ivation AC"
+
+esp8266:
+  board: esp8285
+  restore_from_flash: true
+
+logger:
+  baud_rate: 0
+
+api:
+  encryption:
+    key: !secret encryption_key
+
+ota:
+  - platform: esphome
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:
+    ssid: "Ivation-AC-Fallback"
+    password: !secret fallback_password
+
+captive_portal:
+
+uart:
+  rx_pin: GPIO13
+  tx_pin: GPIO15
+  baud_rate: 9600
+
+tuya:
+
+climate:
+  - platform: tuya
+    name: "Air Conditioner"
+    switch_datapoint: 1
+    target_temperature_datapoint: 2
+    current_temperature_datapoint: 3
+    reports_fahrenheit: true
+    supports_heat: false
+    supports_cool: true
+    active_state:
+      datapoint: 4
+      cooling_value: 0
+      drying_value: 1
+      fanonly_value: 2
+    fan_mode:
+      datapoint: 5
+      low_value: 0
+      medium_value: 1
+      high_value: 2
+
+select:
+  - platform: tuya
+    name: "Temperature Unit"
+    enum_datapoint: 19
+    options:
+      0: Celsius
+      1: Fahrenheit
+
+switch:
+  - platform: tuya
+    name: "Sleep Mode"
+    switch_datapoint: 101
+
+  - platform: tuya
+    name: "Swing"
+    switch_datapoint: 104
+
+number:
+  - platform: tuya
+    name: "Timer Hours"
+    number_datapoint: 103
+    min_value: 0
+    max_value: 24
+    step: 1
+
+sensor:
+  - platform: tuya
+    name: "Timer Remaining"
+    sensor_datapoint: 105
+    unit_of_measurement: "min"
